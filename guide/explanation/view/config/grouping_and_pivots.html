@@ -14,8 +14,8 @@
         <link rel="icon" href="../../../favicon-de23e50b.svg">
         <link rel="shortcut icon" href="../../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -28,7 +28,7 @@
 
         <!-- Custom theme stylesheets -->
         <link rel="stylesheet" href="../../../md/perspective-8cbf3dad.css">
-        <link rel="stylesheet" href="../../../node_modules/@perspective-dev/viewer/dist/css/themes-57f4a3d5.css">
+        <link rel="stylesheet" href="../../../node_modules/@perspective-dev/viewer/dist/css/themes-44bcf91e.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,10 +36,10 @@
             const path_to_root = "../../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../../searchindex-67275574.js";
+            window.path_to_searchindex_js = "../../../searchindex-d1da4a09.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../../toc-b81732ec.js"></script>
+        <script src="../../../toc-8e6b19fe.js"></script>
         <meta name="description" content="A group by groups the dataset by the unique values of each column used as a group by - a close analogue in SQL to the GROUP BY statement. The underlying dataset is aggregated to show the values belonging to each group, and a total row is calculated for each group, showing the currently selected…" />
         <link rel="canonical" href="https://perspective-dev.github.io/guide/explanation/view/config/grouping_and_pivots.html" />
         <meta property="og:type" content="article" />
@@ -423,7 +423,7 @@ accumulate as <code>integer</code>, <code>float</code> columns as <code>float</c
 </thead>
 <tbody>
 <tr><td><code>min</code>, <code>max</code></td><td>Smallest and largest of the group’s current values</td><td>input type</td></tr>
-<tr><td><code>min by</code>, <code>max by</code></td><td>The value from the row at which a <strong>second column</strong>, supplied as an argument, is smallest or largest</td><td>input type</td></tr>
+<tr><td><code>min by</code>, <code>max by</code></td><td>The value from the row at which a <strong>second column</strong>, supplied as an argument, is smallest or largest; the argument may be an <code>integer</code>, <code>float</code>, <code>date</code> or <code>datetime</code> column</td><td>input type</td></tr>
 <tr><td><code>high</code>, <code>low</code></td><td>High and low <em>water mark</em> — the largest and smallest value this <code>View</code> has ever observed for the group, which never moves back when rows are updated or removed</td><td>input type</td></tr>
 <tr><td><code>high minus low</code></td><td><code>max - min</code> of the group’s current values, i.e. its range. Despite the name this uses <code>min</code>/<code>max</code>, not the water marks</td><td>input type</td></tr>
 <tr><td><code>median</code>, <code>q1</code>, <code>q3</code></td><td>The value at the 50%, 25% and 75% position of the group’s values; on <code>float</code> columns an exact split averages the two adjacent values</td><td>input type</td></tr>
@@ -438,15 +438,25 @@ accumulate as <code>integer</code>, <code>float</code> columns as <code>float</c
 </thead>
 <tbody>
 <tr><td><code>first</code></td><td>Value from the group’s earliest row</td><td>input type</td></tr>
-<tr><td><code>last by index</code></td><td>Value from the group’s latest row</td><td>input type</td></tr>
+<tr><td><code>last by index</code></td><td>Value from the group’s latest row, out of every row in the group</td><td>input type</td></tr>
 <tr><td><code>last minus first</code></td><td><code>last by index</code> minus <code>first</code></td><td>input type</td></tr>
-<tr><td><code>last</code></td><td>Value from the group’s most recently <em>updated</em> row</td><td>input type</td></tr>
+<tr><td><code>last</code></td><td>On leaf rows, the same as <code>last by index</code>. On parent rows, the <code>last</code> of the group’s most recently <em>created</em> leaf group</td><td>input type</td></tr>
 </tbody>
 </table>
 </div>
-<p>“Earliest” and “latest” are by the <code>Table</code>’s <code>index</code> column, or by row order
-when the <code>Table</code> is unindexed. This is not the same as <code>last</code>, which tracks
-update recency rather than position.</p>
+<p>“Earliest” and “latest” are by the <code>Table</code>’s <code>index</code> — compared column by
+column for a multi-column <code>index</code> — or by insertion order when the <code>Table</code> is
+unindexed. On an indexed <code>Table</code>, an <code>update()</code> that overwrites an existing row
+does not make that row the latest; neither <code>last</code> nor <code>last by index</code> tracks
+update recency.</p>
+<p><code>last</code> differs from <code>last by index</code> only on parent rows, including the total
+row. Rather than reading every row in the group, it takes the latest row of
+whichever leaf group (deepest <code>group_by</code> level) was created most recently. The
+groups created by one <code>update()</code>, or by the initial load, are created in
+ascending order of their <code>group_by</code> values. For the unindexed rows
+<code>{x: 1, z: true}</code>, <code>{x: 2, z: false}</code>, <code>{x: 3, z: true}</code>, <code>{x: 4, z: false}</code>
+grouped by <code>z</code>, the total row’s <code>last by index</code> is <code>4</code> but its <code>last</code> is <code>3</code>,
+because the <code>true</code> group sorts after, and so was created after, <code>false</code>.</p>
 <h3 id="cardinality-and-identity"><a class="header" href="#cardinality-and-identity">Cardinality and identity</a></h3>
 <div class="table-wrapper">
 <table>
@@ -505,7 +515,10 @@ column's underlying numeric representation — not a date.</div>
 
 <h3 id="argument-taking-aggregates"><a class="header" href="#argument-taking-aggregates">Argument-taking aggregates</a></h3>
 <p><code>weighted mean</code>, <code>min by</code> and <code>max by</code> each read a second column, and are
-written as a <code>[name, [argument]]</code> pair rather than a bare string:</p>
+written as a <code>[name, [argument]]</code> pair rather than a bare string. The argument
+to <code>weighted mean</code> must be numeric; the argument to <code>min by</code> and <code>max by</code> may
+also be a <code>date</code> or <code>datetime</code> column, e.g. <code>["max by", ["timestamp"]]</code> for
+each group’s most recent value:</p>
 <div class="javascript">
 <pre><code class="language-javascript">const view = await table.view({
     aggregates: { a: ["weighted mean", ["b"]] },
@@ -614,11 +627,11 @@ column it was given for, and the <code>Table</code> is left untouched.</p>
 
         <script src="../../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../../mark-09e88c2c.min.js"></script>
-        <script src="../../../searcher-c2a407aa.js"></script>
+        <script src="../../../searcher-09f2665d.js"></script>
 
         <script src="../../../clipboard-1626706a.min.js"></script>
         <script src="../../../highlight-abc7f01d.js"></script>
-        <script src="../../../book-a0b12cfe.js"></script>
+        <script src="../../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

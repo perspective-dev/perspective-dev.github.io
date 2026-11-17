@@ -81,6 +81,7 @@ The viewer provides an interactive side panel with:
   columns via the [expression language](../../explanation/view/config/expressions.md).
 - **Plugin selector** - switch between the visualization plugins registered on
   the page. `@perspective-dev/viewer-datagrid` provides `Datagrid`;
+  `@perspective-dev/viewer-summary` provides `Summary`;
   `@perspective-dev/viewer-charts` provides `X Bar`, `Y Bar`, `Y Line`,
   `Y Scatter`, `Y Area`, `X/Y Scatter`, `X/Y Line`, `Density`, `Treemap`,
   `Sunburst`, `Heatmap`, `Candlestick`, `OHLC`, `Map Scatter`, `Map Line` and
@@ -89,6 +90,13 @@ The viewer provides an interactive side panel with:
 - **Export** - download the current view as CSV or Arrow.
 - **Copy** - copy the current view to the clipboard.
 - **Reset** - restore the viewer to its default configuration.
+
+Clicking the status icon opens the workspace panel on the left, which lists
+each loaded `Client`'s tables, shows the element's `WorkspaceConfig` as
+editable JSON, and hosts the agent chat. It floats over the panels by default
+and can be pinned alongside them. A `Client` whose connection is lost, or
+whose panels have failed, shows its error there with a Reconnect button when
+it can be recovered.
 
 ## Methods
 
@@ -184,6 +192,7 @@ for charts and text for the datagrid.
 | `resize(options?)` | Redraw, optionally at a `{dimensions: {width, height}}` size hint |
 | `setAutoSize(bool)` / `setAutoPause(bool)` / `setThrottle(ms)` | Render policy |
 | `toggleConfig(force?)` | Toggle the settings sidebar |
+| `toggleWorkspaceConfig(force?)` | Toggle the workspace panel |
 | `toggleColumnSettings(...)` | Toggle the column settings sidebar |
 | `resetThemes(themes?)` | Re-detect or explicitly set available themes |
 | `restyleElement()` | Re-read CSS and repaint |

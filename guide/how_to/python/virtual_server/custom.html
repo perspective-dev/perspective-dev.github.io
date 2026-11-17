@@ -14,8 +14,8 @@
         <link rel="icon" href="../../../favicon-de23e50b.svg">
         <link rel="shortcut icon" href="../../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -28,7 +28,7 @@
 
         <!-- Custom theme stylesheets -->
         <link rel="stylesheet" href="../../../md/perspective-8cbf3dad.css">
-        <link rel="stylesheet" href="../../../node_modules/@perspective-dev/viewer/dist/css/themes-57f4a3d5.css">
+        <link rel="stylesheet" href="../../../node_modules/@perspective-dev/viewer/dist/css/themes-44bcf91e.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,10 +36,10 @@
             const path_to_root = "../../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../../searchindex-67275574.js";
+            window.path_to_searchindex_js = "../../../searchindex-d1da4a09.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../../toc-b81732ec.js"></script>
+        <script src="../../../toc-8e6b19fe.js"></script>
         <meta name="description" content="You can connect Perspective to any data source by subclassing VirtualServerHandler, wrapping it in a VirtualServer, and exposing that via a small session factory object which the WebSocket handlers use to give each connected client its own session." />
         <link rel="canonical" href="https://perspective-dev.github.io/guide/how_to/python/virtual_server/custom.html" />
         <meta property="og:type" content="article" />
@@ -268,6 +268,7 @@ class MyHandler(VirtualServerHandler):
 <tr><td><code>get_features()</code></td><td><code>columns</code> only</td><td>Which UI controls to enable — see <a href="../../../explanation/virtual_servers.html#features-declaration">Features declaration</a></td></tr>
 <tr><td><code>view_schema(view_name, config)</code></td><td><code>table_schema</code></td><td>Schema of a temporary table, when it differs from its source</td></tr>
 <tr><td><code>view_size(view_name)</code></td><td><code>table_size</code></td><td>Row count of a temporary table, when it differs from its source</td></tr>
+<tr><td><code>table_metadata(names)</code></td><td>none</td><td>Table and column descriptions as <code>{table: {"description": markdown, "columns": {column: {"description": markdown}}}}</code>, with <code>"metadata": True</code> in <code>get_features()</code> — see <a href="../../../explanation/table/metadata.html">Metadata</a></td></tr>
 <tr><td><code>view_get_min_max(view_name, column_name, config)</code></td><td>unsupported</td><td>Column bounds as a <code>(min, max)</code> tuple — required for gradient and sparkbar column styles</td></tr>
 <tr><td><code>view_expand(view_name, config, row_index)</code></td><td>unsupported</td><td>Expand a row tree node — required by <code>expand_collapse</code>, see <a href="../../../explanation/virtual_servers.html#expand-and-collapse">Expand and collapse</a></td></tr>
 <tr><td><code>view_collapse(view_name, config, row_index)</code></td><td>unsupported</td><td>Collapse a row tree node — required by <code>expand_collapse</code></td></tr>
@@ -366,11 +367,11 @@ follow exactly this shape and are worth reading as complete references.</p>
 
         <script src="../../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../../mark-09e88c2c.min.js"></script>
-        <script src="../../../searcher-c2a407aa.js"></script>
+        <script src="../../../searcher-09f2665d.js"></script>
 
         <script src="../../../clipboard-1626706a.min.js"></script>
         <script src="../../../highlight-abc7f01d.js"></script>
-        <script src="../../../book-a0b12cfe.js"></script>
+        <script src="../../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

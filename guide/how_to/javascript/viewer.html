@@ -14,8 +14,8 @@
         <link rel="icon" href="../../favicon-de23e50b.svg">
         <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
         <link rel="stylesheet" href="../../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../../css/general-2459343d.css">
-        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
         <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -28,7 +28,7 @@
 
         <!-- Custom theme stylesheets -->
         <link rel="stylesheet" href="../../md/perspective-8cbf3dad.css">
-        <link rel="stylesheet" href="../../node_modules/@perspective-dev/viewer/dist/css/themes-57f4a3d5.css">
+        <link rel="stylesheet" href="../../node_modules/@perspective-dev/viewer/dist/css/themes-44bcf91e.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,10 +36,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-67275574.js";
+            window.path_to_searchindex_js = "../../searchindex-d1da4a09.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-b81732ec.js"></script>
+        <script src="../../toc-8e6b19fe.js"></script>
         <meta name="description" content="&lt;perspective-viewer&gt; provides a complete graphical UI for configuring the perspective library and formatting its output to the provided visualization plugins." />
         <link rel="canonical" href="https://perspective-dev.github.io/guide/how_to/javascript/viewer.html" />
         <meta property="og:type" content="article" />
@@ -251,6 +251,7 @@ manifest can offer completion and reference tables without any further setup.</p
 columns via the <a href="../../explanation/view/config/expressions.html">expression language</a>.</li>
 <li><strong>Plugin selector</strong> - switch between the visualization plugins registered on
 the page. <code>@perspective-dev/viewer-datagrid</code> provides <code>Datagrid</code>;
+<code>@perspective-dev/viewer-summary</code> provides <code>Summary</code>;
 <code>@perspective-dev/viewer-charts</code> provides <code>X Bar</code>, <code>Y Bar</code>, <code>Y Line</code>,
 <code>Y Scatter</code>, <code>Y Area</code>, <code>X/Y Scatter</code>, <code>X/Y Line</code>, <code>Density</code>, <code>Treemap</code>,
 <code>Sunburst</code>, <code>Heatmap</code>, <code>Candlestick</code>, <code>OHLC</code>, <code>Map Scatter</code>, <code>Map Line</code> and
@@ -260,6 +261,12 @@ the page. <code>@perspective-dev/viewer-datagrid</code> provides <code>Datagrid<
 <li><strong>Copy</strong> - copy the current view to the clipboard.</li>
 <li><strong>Reset</strong> - restore the viewer to its default configuration.</li>
 </ul>
+<p>Clicking the status icon opens the workspace panel on the left, which lists
+each loaded <code>Client</code>’s tables, shows the element’s <code>WorkspaceConfig</code> as
+editable JSON, and hosts the agent chat. It floats over the panels by default
+and can be pinned alongside them. A <code>Client</code> whose connection is lost, or
+whose panels have failed, shows its error there with a Reconnect button when
+it can be recovered.</p>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <p>A <code>&lt;perspective-viewer&gt;</code> hosts one or more <em>panels</em>. Methods which address a
 single panel take an options-dict with an optional <code>panel</code> id, defaulting to
@@ -368,6 +375,7 @@ for charts and text for the datagrid.
 <tr><td><code>resize(options?)</code></td><td>Redraw, optionally at a <code>{dimensions: {width, height}}</code> size hint</td></tr>
 <tr><td><code>setAutoSize(bool)</code> / <code>setAutoPause(bool)</code> / <code>setThrottle(ms)</code></td><td>Render policy</td></tr>
 <tr><td><code>toggleConfig(force?)</code></td><td>Toggle the settings sidebar</td></tr>
+<tr><td><code>toggleWorkspaceConfig(force?)</code></td><td>Toggle the workspace panel</td></tr>
 <tr><td><code>toggleColumnSettings(...)</code></td><td>Toggle the column settings sidebar</td></tr>
 <tr><td><code>resetThemes(themes?)</code></td><td>Re-detect or explicitly set available themes</td></tr>
 <tr><td><code>restyleElement()</code></td><td>Re-read CSS and repaint</td></tr>
@@ -437,11 +445,11 @@ formats and the panel selector,
 
         <script src="../../elasticlunr-ef4e11c1.min.js"></script>
         <script src="../../mark-09e88c2c.min.js"></script>
-        <script src="../../searcher-c2a407aa.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
         <script src="../../clipboard-1626706a.min.js"></script>
         <script src="../../highlight-abc7f01d.js"></script>
-        <script src="../../book-a0b12cfe.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
